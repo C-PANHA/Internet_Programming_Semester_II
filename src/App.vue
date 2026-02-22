@@ -11,7 +11,7 @@
         >You have <span class="pending-num"> {{ nbOfTodo }} </span> tasks
         pending.</span
       >
-      <button class="clear-button">Clear All</button>
+      <button class="clear-button" @click="clearAllTodos">Clear All</button>
     </div>
   </div>
 </template>
@@ -38,17 +38,16 @@ export default {
       nbOfTodo: "countTodos",
     }),
   },
+  async mounted() {
+    await this.store.fetchTodos();
+  },
   methods: {
     handleAddTodo(todo) {
       this.store.addTodo(todo);
     },
     clearAllTodos() {
-      console.log("clear");
       this.store.clearAll();
     },
   },
 };
 </script>
-<style>
-@import "https://unicons.iconscout.com/release/v4.0.0/css/line.css";
-</style>
